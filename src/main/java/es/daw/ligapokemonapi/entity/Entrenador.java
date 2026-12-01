@@ -5,7 +5,8 @@ import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
-
+//en los entity no se pone un @Data, ya que no queremos que se generen los metodos equals y hashcode,
+// ya que si lo hacemos nos puede dar problemas con las relaciones entre entidades
 @Entity
 @Table(name = "entrenador")
 @Getter

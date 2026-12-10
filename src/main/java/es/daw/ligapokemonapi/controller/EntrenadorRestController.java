@@ -1,9 +1,11 @@
 package es.daw.ligapokemonapi.controller;
 
 import es.daw.ligapokemonapi.dto.EntrenadorResponse;
+import es.daw.ligapokemonapi.dto.PokemonResponse;
 import es.daw.ligapokemonapi.entity.Entrenador;
 import es.daw.ligapokemonapi.entity.Pokemon;
 import es.daw.ligapokemonapi.mapper.EntrenadorMapper;
+import es.daw.ligapokemonapi.mapper.PokemonMapper;
 import es.daw.ligapokemonapi.service.EntrenadorService;
 import es.daw.ligapokemonapi.service.PokemonService;
 import io.micrometer.common.KeyValues;
@@ -24,6 +26,8 @@ public class EntrenadorRestController {
 
     private final EntrenadorService entrenadorService;
     private final EntrenadorMapper entrenadorMapper;
+    private final PokemonMapper pokemonMapper;
+    private final PokemonService pokemonService;
 
     @GetMapping
     public ResponseEntity<List<EntrenadorResponse>> listar() {
@@ -37,5 +41,24 @@ public class EntrenadorRestController {
         });
 
         return ResponseEntity.ok(respuestaResponse);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<EntrenadorResponse> findById(@PathVariable Long id) {
+
+        return ResponseEntity.ok(entrenadorMapper.toDto(entrenadorService.findById(id)));
+
+    }
+
+    @GetMapping("/{id}/pokemons")
+    public ResponseEntity<List<PokemonResponse>> findByIdPokemon(@PathVariable ("id") Long idEntrenador) {
+
+        List<PokemonResponse> pokemonResponses = new ArrayList<>();
+
+        pokemonService.buscarPorEntrenador(idEntrenador).forEach(pokemon -> {
+            pokemonResponses.add(pokemonMapper.toDto(pokemon));
+        });
+
+        return ResponseEntity.ok(pokemonResponses);
     }
 }

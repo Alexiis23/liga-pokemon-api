@@ -8,6 +8,7 @@ import es.daw.ligapokemonapi.repository.PokemonRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -38,6 +39,27 @@ public class PokemonService {
         //2. Obtener del repositorio los datos (lista de pokemon por id de entrenador)
 
         return pokemonRepository.findByEntrenadorId(entrenadorId);
+    }
+
+    public Pokemon capturar(Pokemon pokemon, Long entrenadorId) {
+        Entrenador entrenador = entrenadorRepository.findById(entrenadorId)
+                .orElseThrow(() -> new RecursoNoEncontradoException("No existe el entrenador con id " + entrenadorId));
+
+        pokemon.setFechaCaptura(LocalDate.now());
+        entrenador.addPokemon(pokemon);
+        return pokemonRepository.save(pokemon);
+    }
+
+    public Pokemon entrenar(Long id, String apodo, Integer nivel){
+        Pokemon pokemon = buscarPorId(id);
+        pokemon.setApodo(apodo);
+        pokemon.setNivel(nivel);
+        return pokemonRepository.save(pokemon);
+    }
+
+    public void liberar(Long id) {
+        Pokemon pokemon = buscarPorId(id);
+        pokemonRepository.delete(pokemon);
     }
 }
 

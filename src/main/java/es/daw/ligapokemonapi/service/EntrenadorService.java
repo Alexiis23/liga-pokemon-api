@@ -1,6 +1,8 @@
 package es.daw.ligapokemonapi.service;
 
+import es.daw.ligapokemonapi.dto.EntrenadorRequest;
 import es.daw.ligapokemonapi.entity.Entrenador;
+import es.daw.ligapokemonapi.exception.EntrenadorDuplicadoException;
 import es.daw.ligapokemonapi.exception.RecursoNoEncontradoException;
 import es.daw.ligapokemonapi.repository.EntrenadorRepository;
 import lombok.RequiredArgsConstructor;
@@ -25,4 +27,21 @@ public class EntrenadorService {
         return entrenadorRepository.findById(id).orElseThrow(() ->
                 new RecursoNoEncontradoException("No existe el entrenador con id " +  id));
     }
+
+    public Entrenador alta(EntrenadorRequest request) {
+
+        Optional<Entrenador> entrenadorExistente = entrenadorRepository.findById(request.id());
+
+        if (entrenadorExistente.isPresent()) {
+            throw new EntrenadorDuplicadoException("Ya existe un entrenador con el nombre " + request.nombre());
+        }
+
+        Entrenador entrenador = Entrenador.builder()
+                .nombre(request.nombre())
+                .ciudad(request.ciudad())
+                .build();
+
+        return entrenadorRepository.save(entrenador);
+    }
+
 }

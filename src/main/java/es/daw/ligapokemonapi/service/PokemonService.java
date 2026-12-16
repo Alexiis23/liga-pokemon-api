@@ -1,5 +1,6 @@
 package es.daw.ligapokemonapi.service;
 
+import es.daw.ligapokemonapi.dto.PokemonUpdateRequest;
 import es.daw.ligapokemonapi.entity.Entrenador;
 import es.daw.ligapokemonapi.entity.Pokemon;
 import es.daw.ligapokemonapi.exception.RecursoNoEncontradoException;
@@ -50,10 +51,10 @@ public class PokemonService {
         return pokemonRepository.save(pokemon);
     }
 
-    public Pokemon entrenar(Long id, String apodo, Integer nivel){
+    public Pokemon entrenar(Long id, PokemonUpdateRequest request) {
         Pokemon pokemon = buscarPorId(id);
-        pokemon.setApodo(apodo);
-        pokemon.setNivel(nivel);
+        pokemon.setApodo(request.apodo());
+        pokemon.setNivel(request.nivel());
         return pokemonRepository.save(pokemon);
     }
 

@@ -8,6 +8,7 @@ import es.daw.ligapokemonapi.mapper.PokemonMapper;
 import es.daw.ligapokemonapi.service.PokemonService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -48,13 +49,14 @@ public class PokemonRestController {
                 .buildAndExpand(capturado.getId())                   // .../pokemon/8
                 .toUri();
 
-        return ResponseEntity.created(uri).body(pokemonMapper.toDto(capturado));
+        //return ResponseEntity.created(uri).body(pokemonMapper.toDto(capturado));
+        return ResponseEntity.status(HttpStatus.CREATED).body(pokemonMapper.toDto(capturado));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<PokemonResponse> entrenar(@PathVariable Long id,
                                                     @Valid @RequestBody PokemonUpdateRequest request) {
-        Pokemon entrenado = pokemonService.entrenar(id, request.apodo(), request.nivel());
+        Pokemon entrenado = pokemonService.entrenar(id, request);
         return ResponseEntity.ok(pokemonMapper.toDto(entrenado));
     }
 

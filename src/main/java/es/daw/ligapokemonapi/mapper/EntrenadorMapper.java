@@ -1,5 +1,6 @@
 package es.daw.ligapokemonapi.mapper;
 
+import es.daw.ligapokemonapi.dto.EntrenadorRequest;
 import es.daw.ligapokemonapi.dto.EntrenadorResponse;
 import es.daw.ligapokemonapi.entity.Entrenador;
 import es.daw.ligapokemonapi.repository.EntrenadorRepository;
@@ -16,5 +17,13 @@ public class EntrenadorMapper {
                 entrenador.getCiudad(),
                 entrenador.getPokemon()
         );
+    }
+
+    public Entrenador toEntity(EntrenadorRequest response) {
+        return Entrenador.builder()
+                .id(response.id())
+                .nombre(response.nombre())
+                .ciudad(response.ciudad())
+                .build();
     }
 }

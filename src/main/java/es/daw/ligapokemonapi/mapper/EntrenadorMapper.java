@@ -15,15 +15,14 @@ public class EntrenadorMapper {
                 entrenador.getId(),
                 entrenador.getNombre(),
                 entrenador.getCiudad(),
-                entrenador.getPokemon()
+                entrenador.getPokemon().size()
         );
     }
 
-    public Entrenador toEntity(EntrenadorRequest response) {
+    public Entrenador toEntity(EntrenadorRequest request) {
         return Entrenador.builder()
-                .id(response.id())
-                .nombre(response.nombre())
-                .ciudad(response.ciudad())
+                .nombre(request.nombre())
+                .ciudad(request.ciudad().trim())
                 .build();
     }
 }

@@ -14,7 +14,9 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -65,9 +67,35 @@ public class EntrenadorRestController {
     public ResponseEntity<EntrenadorResponse> alta(@Valid @RequestBody EntrenadorRequest request) {
 
         Entrenador entrenador = entrenadorMapper.toEntity(request);
-        Entrenador entrenadorAlta = entrenadorService.alta(entrenador);
+        Entrenador creado = entrenadorService.alta(entrenador);
 
-        return ResponseEntity.ok(entrenadorMapper.toDto(entrenadorAlta));
+
+        URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(creado.getId())
+                .toUri();
+
+        return ResponseEntity.created(uri).body(entrenadorMapper.toDto(creado));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<EntrenadorResponse> actualizar(@PathVariable Long id,
+                                                        @Valid @RequestBody EntrenadorRequest request) {
+
+        Entrenador entrenador = entrenadorMapper.toEntity(request);
+        Entrenador actualizado = entrenadorService.actualizar(id, request);
+
+        return ResponseEntity.ok(entrenadorMapper.toDto(actualizado));
+
+
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+
+        entrenadorService.eliminar(id);
+
+        return ResponseEntity.noContent().build();
     }
 
 }

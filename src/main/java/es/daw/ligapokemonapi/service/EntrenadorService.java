@@ -28,20 +28,30 @@ public class EntrenadorService {
                 new RecursoNoEncontradoException("No existe el entrenador con id " +  id));
     }
 
-    public Entrenador alta(EntrenadorRequest request) {
+    public Entrenador alta(Entrenador entrenador) {
 
-        Optional<Entrenador> entrenadorExistente = entrenadorRepository.findById(request.id());
-
-        if (entrenadorExistente.isPresent()) {
-            throw new EntrenadorDuplicadoException("Ya existe un entrenador con el nombre " + request.nombre());
+        if(entrenadorRepository.existsByNombre(entrenador.getNombre())) {
+            throw new EntrenadorDuplicadoException("Ya existe un entrenador con el nombre " + entrenador.getNombre());
         }
+        return entrenadorRepository.save(entrenador);
+    }
 
-        Entrenador entrenador = Entrenador.builder()
-                .nombre(request.nombre())
-                .ciudad(request.ciudad())
-                .build();
+    public Entrenador actualizar (Long id, EntrenadorRequest request){
+
+        Entrenador entrenador = findById(id);
+
+        entrenador.setNombre(request.nombre().trim());
+
+        entrenador.setCiudad(request.ciudad().trim());
 
         return entrenadorRepository.save(entrenador);
+    }
+
+    public void eliminar(Long id) {
+
+        Entrenador entrenador = findById(id);
+
+        entrenadorRepository.delete(entrenador);
     }
 
 }
